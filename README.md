@@ -8,8 +8,24 @@ inside it - comes out as 24 kHz speech in a male and a female voice, about 18 MB
 of weights.
 
 
+## Try it in the browser
+**[tiny-voca-arabic-tts on Hugging Face Spaces](https://huggingface.co/spaces/elsayedelmandoh/tiny-voca-arabic-tts)** -
+type a sentence and hear it, nothing to install. It runs this same ONNX graph on
+a free CPU Space and loads the weights from
+[`oddadmix/tiny-voca-arabic-code-switching`](https://huggingface.co/oddadmix/tiny-voca-arabic-code-switching)
+at startup.
+
+Arabic with English words inside it, male voice:
+
+![The Space with the sentence اجتماع الـ team سيكون غدا على Zoom, and the generated audio](docs/images/space-code-switching.png)
+
+Egyptian Arabic with English words, female voice:
+
+![The Space reading an Egyptian Arabic sentence with the words model and English in it](docs/images/space-egyptian-female.png)
+
 ## Table of Contents
 * [Overview](#overview)
+* [Try it in the browser](#try-it-in-the-browser)
 * [Key Features](#key-features)
 * [How it works](#how-it-works)
 * [Results](#results)
