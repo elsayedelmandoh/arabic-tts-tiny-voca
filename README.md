@@ -1,7 +1,7 @@
 # egyptian-tts-tiny-voca
 
-Arabic text to speech that runs on the CPU: no GPU, and no internet at speech
-time. It wraps [`oddadmix/tiny-voca-arabic-code-switching`](https://huggingface.co/oddadmix/tiny-voca-arabic-code-switching)
+Egyptian Arabic and MSA text to speech that runs on the CPU: no GPU, and no
+internet at speech time. It wraps [`oddadmix/tiny-voca-arabic-code-switching`](https://huggingface.co/oddadmix/tiny-voca-arabic-code-switching)
 (4.54M parameters, Apache-2.0) and runs its ONNX graph through ONNX Runtime, so a
 sentence like `اجتماع الـ team سيكون غدا على Zoom` - Arabic with English words
 inside it - comes out as 24 kHz speech in a male and a female voice, about 18 MB
