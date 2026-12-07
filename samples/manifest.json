@@ -1,0 +1,89 @@
+{
+  "model": "oddadmix/tiny-voca-arabic-code-switching",
+  "samples": [
+    {
+      "file": "samples/01_msa_male.wav",
+      "voice": "arcs_male",
+      "text": "مرحبا بكم في نشرة الأخبار. يشهد الطقس اليوم ارتفاعا في درجات الحرارة، مع رياح خفيفة في المساء.",
+      "note": "Plain MSA, no English. Both sentences are from the model's own samples/texts.txt.",
+      "audio_seconds": 7.691,
+      "utterances": 2,
+      "load_seconds": 0.0,
+      "phonemize_seconds": 0.7971,
+      "model_seconds": 0.2145,
+      "first_audio_seconds": 0.229,
+      "total_seconds": 1.012,
+      "realtime_factor": 7.6
+    },
+    {
+      "file": "samples/02_code_switch_male.wav",
+      "voice": "arcs_male",
+      "text": "اجتماع الـ team سيكون غدا الساعة العاشرة على Zoom، فلا تنس مراجعة الـ slides قبل الـ meeting.",
+      "note": "MSA with English technical words in the same sentence (Zoom, slides, meeting).",
+      "audio_seconds": 6.965,
+      "utterances": 1,
+      "load_seconds": 0.0,
+      "phonemize_seconds": 0.6419,
+      "model_seconds": 0.2128,
+      "first_audio_seconds": 0.8548,
+      "total_seconds": 0.8551,
+      "realtime_factor": 8.15
+    },
+    {
+      "file": "samples/03_egyptian_male.wav",
+      "voice": "arcs_male",
+      "text": "إزيك يا صاحبي، أنا رايح الشغل دلوقتي وهكلمك أول ما أوصل إن شاء الله.",
+      "note": "Egyptian dialect, written as it is spoken. The model reads it with MSA rules, so the vowels and stress are not Egyptian.",
+      "audio_seconds": 5.856,
+      "utterances": 1,
+      "load_seconds": 0.0,
+      "phonemize_seconds": 0.9009,
+      "model_seconds": 0.1647,
+      "first_audio_seconds": 1.0657,
+      "total_seconds": 1.0659,
+      "realtime_factor": 5.49
+    },
+    {
+      "file": "samples/04_code_switch_female.wav",
+      "voice": "arcs_female",
+      "text": "اجتماع الـ team سيكون غدا الساعة العاشرة على Zoom، فلا تنس مراجعة الـ slides قبل الـ meeting.",
+      "note": "Same sentence as 02 in the second voice.",
+      "audio_seconds": 7.221,
+      "utterances": 1,
+      "load_seconds": 0.0,
+      "phonemize_seconds": 0.0011,
+      "model_seconds": 0.2207,
+      "first_audio_seconds": 0.2219,
+      "total_seconds": 0.2222,
+      "realtime_factor": 32.51
+    },
+    {
+      "file": "samples/05_msa_female.wav",
+      "voice": "arcs_female",
+      "text": "مرحبا بكم في نشرة الأخبار. يشهد الطقس اليوم ارتفاعا في درجات الحرارة، مع رياح خفيفة في المساء.",
+      "note": "Same sentence as 01 in the second voice.",
+      "audio_seconds": 8.288,
+      "utterances": 2,
+      "load_seconds": 0.0,
+      "phonemize_seconds": 0.0008,
+      "model_seconds": 0.2181,
+      "first_audio_seconds": 0.054,
+      "total_seconds": 0.2193,
+      "realtime_factor": 37.79
+    },
+    {
+      "file": "samples/06_egyptian_female.wav",
+      "voice": "arcs_female",
+      "text": "إزيك يا صاحبي، أنا رايح الشغل دلوقتي وهكلمك أول ما أوصل إن شاء الله.",
+      "note": "Same sentence as 03 in the second voice.",
+      "audio_seconds": 6.357,
+      "utterances": 1,
+      "load_seconds": 0.0,
+      "phonemize_seconds": 0.0006,
+      "model_seconds": 0.1878,
+      "first_audio_seconds": 0.1885,
+      "total_seconds": 0.1887,
+      "realtime_factor": 33.69
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+This repository's own code (the tiny_voca_tts package, app.py, scripts) is MIT,
+see LICENSE.
+
+It runs a model that other people made:
+
+oddadmix/tiny-voca-arabic-code-switching
+  https://huggingface.co/oddadmix/tiny-voca-arabic-code-switching
+  Ahmed Wasfy (oddadmix), Apache-2.0. Weights, ONNX graph and the text front end
+  under code/ and phonemizer/ are downloaded from that repository at first run
+  and are licensed Apache-2.0, not MIT. The model card is the source for its
+  architecture, training data and evaluation numbers.
+
+  It is built on the architecture and training code of tiny-voca
+  (https://huggingface.co/n4ze3m/tiny-voca, Muhammed Nazeem, Apache-2.0).
+
+  Arabic diacritization: CATT (https://github.com/abjadai/catt, Apache-2.0),
+  used through the catt-tashkeel package. Its ONNX models are downloaded from
+  the CATT releases on first use.
+
+  English phonemes: dizione (https://github.com/n4ze3m/dizione, Apache-2.0),
+  whose lexicon is derived from CMUdict (see phonemizer/LICENSE.cmudict in the
+  model repository).
+
+The sample WAV files in samples/ are output of that model, generated here, and
+are covered by the model's Apache-2.0 licence.

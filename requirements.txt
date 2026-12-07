@@ -1,0 +1,7 @@
+# Everything runs on the CPU. No torch, no GPU.
+onnxruntime>=1.17
+numpy>=1.24
+soundfile>=0.12
+# The CATT diacritizer, ONNX build. It declares onnxruntime-gpu as a dependency;
+# the CPU runtime above is enough, so `pip install catt-tashkeel --no-deps` works too.
+catt-tashkeel==1.0.2
