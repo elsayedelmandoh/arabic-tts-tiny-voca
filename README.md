@@ -108,7 +108,10 @@ four-sentence paragraph is 0.27 s, because the text is read sentence by sentence
 ### Evaluation
 
 The table above is the evaluation: realtime factor per text, on the hardware and
-versions named with it, median of 5 runs. Reproduce it with:
+versions named with it, median of 5 runs. The raw run behind it is committed at
+[`benchmarks/results.json`](benchmarks/results.json): the CPU, the ONNX Runtime
+and Python versions, and every median per text, so the numbers can be checked
+without re-running anything. Reproduce them with:
 
 ```bash
 python src/scripts/benchmark.py
@@ -272,6 +275,13 @@ python -m src.tiny_voca_tts --text "اجتماع الـ team سيكون غدا �
 python -m src.tiny_voca_tts --text-file script.txt --out script.wav --voice arcs_female --speed 1.1 --json
 ```
 
+On the command line there are two more knobs on top of voice and speed:
+`--pitch-shift` adds to the log F0 of every frame (`0.058` is about a semitone
+up, a negative number goes down) and `--pitch-range` scales how far the pitch
+moves around it (`1.0` is what the model predicts, `0.8` flattens it). Both
+default to off, so every sample and every number in this README was made with
+neither.
+
 Python:
 
 ```python
@@ -297,6 +307,8 @@ src/tiny_voca_tts/assets.py    downloads the model files
 src/tiny_voca_tts/cli.py       python -m src.tiny_voca_tts
 src/scripts/benchmark.py       the table above
 src/scripts/make_samples.py    regenerates docs/results/
+benchmarks/results.json        the raw numbers behind the table
+tests/                         pytest tests that need no model download
 docs/results/                  the sample WAV files and manifest.json
 ```
 
