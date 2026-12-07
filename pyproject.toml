@@ -1,0 +1,7 @@
+# The package lives under src/, so pytest needs that on sys.path. There is no
+# build metadata here on purpose: the project is run from a checkout, not
+# installed from PyPI.
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]

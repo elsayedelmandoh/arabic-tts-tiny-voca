@@ -10,7 +10,8 @@ from pathlib import Path
 from .engine import NothingToPronounce, TinyVocaONNX
 
 
-def main(argv: list[str] | None = None) -> int:
+def build_parser() -> argparse.ArgumentParser:
+    """The argument parser, on its own so the tests can check it without a model."""
     parser = argparse.ArgumentParser(
         prog="tiny-voca-tts",
         description="Arabic/English code-switching TTS on the CPU (ONNX).",
@@ -26,6 +27,11 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--threads", type=int, default=1, help="ONNX Runtime CPU threads")
     parser.add_argument("--model-dir", type=Path, default=None, help="where the model files live (downloaded if missing)")
     parser.add_argument("--json", action="store_true", help="print timings as JSON")
+    return parser
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = build_parser()
     args = parser.parse_args(argv)
 
     text = args.text if args.text is not None else args.text_file.read_text(encoding="utf-8")

@@ -34,6 +34,8 @@ _NOT_AN_END_ARABIC = re.compile(r"(?:^|[\s(])(?:[\u0621-\u064A]\.)+$")
 _CLAUSE_END = re.compile(r"(?<=[,;:—،؛])\s+")
 _TEXT_END = re.compile("[\\s\uFEFF]+$")
 _CLOSING = "\"'”’)]»"
+# A text that already ends in one of these needs no full stop added.
+_TERMINAL = ".!?…,;:؟،؛"
 
 
 class NothingToPronounce(ValueError):
@@ -63,9 +65,9 @@ def finished(text: str) -> str:
         return text
     last = _SPACE.split(body)[-1]
     if any(char.isalnum() for char in last):
-        marked = last.rstrip(_CLOSING)[-1:] in tuple(".!?…,;:")
+        marked = last.rstrip(_CLOSING)[-1:] in tuple(_TERMINAL)
     else:
-        marked = any(char in ".!?…" for char in last) or last in (",", ";", ":")
+        marked = any(char in ".!?…؟" for char in last) or last in tuple("،؛,;:")
     return text if marked else body + "."
 
 
