@@ -17,7 +17,7 @@ at startup.
 
 Arabic with English words inside it, male voice:
 
-![The Space with the sentence اجتماع الـ team سيكون غدا على Zoom, and the generated audio](docs/images/space-code-switching.png)
+![The Space with the sentence اجتماع الـ team سيكون غدا على Zoom, and the generated audio](docs/images/space-egyptian-voice-male.png)
 
 Egyptian Arabic with English words, female voice:
 
