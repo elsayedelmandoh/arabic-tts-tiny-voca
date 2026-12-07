@@ -1,7 +1,7 @@
 """Honest speed numbers on this machine.
 
-    python scripts/benchmark.py              # writes benchmarks/results.json
-    python scripts/benchmark.py --repeat 5
+    python src/scripts/benchmark.py          # writes benchmarks/results.json
+    python src/scripts/benchmark.py --repeat 5
 
 Three numbers per text, all medians over ``--repeat`` runs:
 

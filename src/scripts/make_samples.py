@@ -1,4 +1,4 @@
-"""Regenerate samples/*.wav and samples/manifest.json."""
+"""Regenerate docs/results/*.wav and docs/results/manifest.json."""
 
 from __future__ import annotations
 
@@ -6,8 +6,9 @@ import json
 import sys
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent.parent
-sys.path.insert(0, str(ROOT))
+ROOT = Path(__file__).resolve().parents[2]
+OUT = ROOT / "docs" / "results"
+sys.path.insert(0, str(ROOT / "src"))
 
 import soundfile as sf  # noqa: E402
 
@@ -28,15 +29,16 @@ SAMPLES = [
 
 
 def main() -> int:
+    OUT.mkdir(parents=True, exist_ok=True)
     engine = TinyVocaONNX()
     engine.synthesize("جملة قصيرة للتسخين.", voice="arcs_male")   # load CATT once, so the numbers below are warm
     manifest = []
     for name, text, voice, note in SAMPLES:
         result = engine.synthesize(text, voice=voice)
-        path = ROOT / "samples" / name
+        path = OUT / name
         sf.write(path, result.audio, result.sample_rate, subtype="PCM_16")
         entry = {
-            "file": f"samples/{name}",
+            "file": f"docs/results/{name}",
             "voice": voice,
             "text": text,
             "note": note,
@@ -44,7 +46,7 @@ def main() -> int:
         }
         manifest.append(entry)
         print(f"{name:28} {entry['audio_seconds']:>6.2f}s audio  {entry['total_seconds']:>5.2f}s work  {entry['realtime_factor']:>5.1f}x")
-    (ROOT / "samples" / "manifest.json").write_text(
+    (OUT / "manifest.json").write_text(
         json.dumps({"model": "oddadmix/tiny-voca-arabic-code-switching", "samples": manifest},
                    ensure_ascii=False, indent=2), encoding="utf-8")
     return 0

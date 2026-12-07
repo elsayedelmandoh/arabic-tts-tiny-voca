@@ -2,7 +2,7 @@
   "model": "oddadmix/tiny-voca-arabic-code-switching",
   "samples": [
     {
-      "file": "samples/01_msa_male.wav",
+      "file": "docs/results/01_msa_male.wav",
       "voice": "arcs_male",
       "text": "مرحبا بكم في نشرة الأخبار. يشهد الطقس اليوم ارتفاعا في درجات الحرارة، مع رياح خفيفة في المساء.",
       "note": "Plain MSA, no English. Both sentences are from the model's own samples/texts.txt.",
@@ -16,7 +16,7 @@
       "realtime_factor": 7.6
     },
     {
-      "file": "samples/02_code_switch_male.wav",
+      "file": "docs/results/02_code_switch_male.wav",
       "voice": "arcs_male",
       "text": "اجتماع الـ team سيكون غدا الساعة العاشرة على Zoom، فلا تنس مراجعة الـ slides قبل الـ meeting.",
       "note": "MSA with English technical words in the same sentence (Zoom, slides, meeting).",
@@ -30,7 +30,7 @@
       "realtime_factor": 8.15
     },
     {
-      "file": "samples/03_egyptian_male.wav",
+      "file": "docs/results/03_egyptian_male.wav",
       "voice": "arcs_male",
       "text": "إزيك يا صاحبي، أنا رايح الشغل دلوقتي وهكلمك أول ما أوصل إن شاء الله.",
       "note": "Egyptian dialect, written as it is spoken. The model reads it with MSA rules, so the vowels and stress are not Egyptian.",
@@ -44,7 +44,7 @@
       "realtime_factor": 5.49
     },
     {
-      "file": "samples/04_code_switch_female.wav",
+      "file": "docs/results/04_code_switch_female.wav",
       "voice": "arcs_female",
       "text": "اجتماع الـ team سيكون غدا الساعة العاشرة على Zoom، فلا تنس مراجعة الـ slides قبل الـ meeting.",
       "note": "Same sentence as 02 in the second voice.",
@@ -58,7 +58,7 @@
       "realtime_factor": 32.51
     },
     {
-      "file": "samples/05_msa_female.wav",
+      "file": "docs/results/05_msa_female.wav",
       "voice": "arcs_female",
       "text": "مرحبا بكم في نشرة الأخبار. يشهد الطقس اليوم ارتفاعا في درجات الحرارة، مع رياح خفيفة في المساء.",
       "note": "Same sentence as 01 in the second voice.",
@@ -72,7 +72,7 @@
       "realtime_factor": 37.79
     },
     {
-      "file": "samples/06_egyptian_female.wav",
+      "file": "docs/results/06_egyptian_female.wav",
       "voice": "arcs_female",
       "text": "إزيك يا صاحبي، أنا رايح الشغل دلوقتي وهكلمك أول ما أوصل إن شاء الله.",
       "note": "Same sentence as 03 in the second voice.",
