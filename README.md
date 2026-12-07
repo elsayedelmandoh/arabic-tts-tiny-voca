@@ -21,7 +21,7 @@ Arabic with English words inside it, male voice:
 
 Egyptian Arabic with English words, female voice:
 
-![The Space reading an Egyptian Arabic sentence with the words model and English in it](docs/images/space-egyptian-female.png)
+![The Space reading an Egyptian Arabic sentence with the words model and English in it](https://github.com/user-attachments/assets/c2cffadd-666a-416a-b514-de23d67a2d9b)
 
 ## Table of Contents
 * [Overview](#overview)
