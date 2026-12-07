@@ -9,7 +9,7 @@ of weights.
 
 
 ## Try it in the browser
-**[tiny-voca-arabic-tts on Hugging Face Spaces](https://huggingface.co/spaces/elsayedelmandoh/tiny-voca-arabic-tts)** -
+**[egyptian-tts-tiny-voca on Hugging Face Spaces](https://huggingface.co/spaces/elsayedelmandoh/egyptian-tts-tiny-voca)** -
 type a sentence and hear it, nothing to install. It runs this same ONNX graph on
 a free CPU Space and loads the weights from
 [`oddadmix/tiny-voca-arabic-code-switching`](https://huggingface.co/oddadmix/tiny-voca-arabic-code-switching)
