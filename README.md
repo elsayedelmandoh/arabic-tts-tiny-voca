@@ -147,6 +147,16 @@ scripts/benchmark.py        the table above
 scripts/make_samples.py     regenerates samples/
 ```
 
+## Credits
+
+The speech model, its training data and the author's demo are Ahmed Wasfy's
+(oddadmix), Apache-2.0:
+
+- model: https://huggingface.co/oddadmix/tiny-voca-arabic-code-switching
+- dataset: https://huggingface.co/datasets/oddadmix/tiny-voca-arabic-code-switching-dataset
+- demo space: https://huggingface.co/spaces/oddadmix/tiny-voca-arabic-code-switching
+- author: Ahmed Wasfy (oddadmix), post: https://ae.linkedin.com/posts/ahmedwasfy_arabicai-tts-speechsynthesis-activity-7534248754854506496-fdWi
+
 ## Licence
 
 This repo's code is MIT. The model, its ONNX graph and its front end are
