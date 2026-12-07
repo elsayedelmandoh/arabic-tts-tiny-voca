@@ -225,7 +225,7 @@ Two things the samples show about the model, and neither is a bug in this code:
 - **The Egyptian sentence is read with MSA rules.** The model was trained on MSA, so
   the words are right but the vowels and stress are not Egyptian, and the female
   voice misread `إزيك` as `اسمع` in 06. Treat the dialect sample as the model's
-  limit, not as dialect support.
+  limit, not as a dedicated Egyptian voice model.
 
 `docs/results/manifest.json` holds the exact text, voice and timings for each file.
 
@@ -233,8 +233,8 @@ Two things the samples show about the model, and neither is a bug in this code:
 
 From the model card, confirmed while building this:
 
-- **MSA only.** There is no Egyptian dialect support; dialect text is read with MSA
-  vowels. See sample 03.
+- **Egyptian text is read with MSA vowels:** there is no dedicated Egyptian voice
+  model yet. See sample 03.
 - **English is spoken with an Arabic accent**, and long all-English sentences are
   outside what it was trained on.
 - **Diacritization is a guess.** CATT sometimes picks the wrong reading of an
