@@ -1,7 +1,7 @@
 """A small web page: type Arabic, get audio. Standard library only.
 
-    python app.py                 # http://127.0.0.1:8000
-    python app.py --port 8080 --threads 1
+    python src/app.py             # http://127.0.0.1:8000
+    python src/app.py --port 8080 --threads 1
 
 One process, one ONNX session, one request at a time (the model is small and
 fast; a queue keeps the CPU measurement honest).

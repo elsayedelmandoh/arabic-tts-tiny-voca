@@ -16,7 +16,7 @@ REPO = "oddadmix/tiny-voca-arabic-code-switching"
 REVISION = "main"
 BASE = f"https://huggingface.co/{REPO}/resolve/{REVISION}"
 
-DEFAULT_DIR = Path(__file__).resolve().parent.parent / "models" / "tiny-voca-arabic-code-switching"
+DEFAULT_DIR = Path(__file__).resolve().parents[2] / "models" / "tiny-voca-arabic-code-switching"
 
 # Everything the ONNX path needs. The .pt checkpoint and the safetensors file
 # are not on the list: the ONNX graph replaces them.
