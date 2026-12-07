@@ -1,4 +1,4 @@
-# arabic-tts-tiny-voca
+# egyptian-tts-tiny-voca
 
 Arabic text to speech that runs on the CPU: no GPU, and no internet at speech
 time. It wraps [`oddadmix/tiny-voca-arabic-code-switching`](https://huggingface.co/oddadmix/tiny-voca-arabic-code-switching)
@@ -258,8 +258,8 @@ Before running this project, ensure you have the following installed:
 
 ### 1. Clone the Repository
 ```bash
-git clone https://github.com/elsayedelmandoh/arabic-tts-tiny-voca
-cd arabic-tts-tiny-voca
+git clone https://github.com/elsayedelmandoh/egyptian-tts-tiny-voca
+cd egyptian-tts-tiny-voca
 ```
 
 ### 2. Create the Environment
