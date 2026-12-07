@@ -17,11 +17,11 @@ at startup.
 
 Arabic with English words inside it, male voice:
 
-![The Space with the sentence اجتماع الـ team سيكون غدا على Zoom, and the generated audio](docs/images/space-egyptian-voice-male.png)
+![The Space with the sentence اجتماع الـ team سيكون غدا على Zoom, and the generated audio](https://github.com/user-attachments/assets/ea0d5d73-8244-4827-82da-f1a273b4803a)
 
 Egyptian Arabic with English words, female voice:
 
-![The Space reading an Egyptian Arabic sentence with the words model and English in it](https://github.com/user-attachments/assets/c2cffadd-666a-416a-b514-de23d67a2d9b)
+![The Space reading an Egyptian Arabic sentence with the words model and English in it](https://github.com/user-attachments/assets/5c831972-0968-416a-b2ba-812e5aab229a)
 
 ## Table of Contents
 * [Overview](#overview)
