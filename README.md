@@ -1,46 +1,151 @@
 # arabic-tts-tiny-voca
 
-Arabic text to speech on the CPU, no GPU and no internet at speech time. It wraps
-[`oddadmix/tiny-voca-arabic-code-switching`](https://huggingface.co/oddadmix/tiny-voca-arabic-code-switching)
-(4.54M parameters, Apache-2.0) and runs its ONNX graph through ONNX Runtime.
+Arabic text to speech that runs on the CPU: no GPU, and no internet at speech
+time. It wraps [`oddadmix/tiny-voca-arabic-code-switching`](https://huggingface.co/oddadmix/tiny-voca-arabic-code-switching)
+(4.54M parameters, Apache-2.0) and runs its ONNX graph through ONNX Runtime, so a
+sentence like `اجتماع الـ team سيكون غدا على Zoom` - Arabic with English words
+inside it - comes out as 24 kHz speech in a male and a female voice, about 18 MB
+of weights.
 
-It reads Modern Standard Arabic with English words inside the same sentence, which
-is how people write about work and technology: `اجتماع الـ team سيكون غدا على Zoom`.
-Two voices, male and female. 24 kHz audio, about 18 MB of weights.
+
+## Table of Contents
+* [Overview](#overview)
+* [Key Features](#key-features)
+* [How it works](#how-it-works)
+* [Results](#results)
+  - [Evaluation](#evaluation)
+  - [Quality](#quality)
+  - [Screenshots](#screenshots)
+  - [Samples](#samples)
+* [Limits](#limits)
+* [Setup](#setup)
+  - [0. Prerequisites](#0-prerequisites)
+  - [1. Clone the Repository](#1-clone-the-repository)
+  - [2. Create the Environment](#2-create-the-environment)
+  - [3. Environment Variables](#3-environment-variables)
+  - [4. Usage](#4-usage)
+* [Project Structure](#project-structure)
+* [Contributing](#contributing)
+* [Credits](#credits)
+* [Licence](#licence)
+* [Author](#author)
+
+
+## Overview
+* **Problem:** Arabic text to speech usually means a GPU, a PyTorch stack and a
+  service round trip, and small Arabic models that read English words inside an
+  Arabic sentence are rare. The model's own ONNX path still imports PyTorch.
+* **Goal:** the two voices of `tiny-voca-arabic-code-switching` on one CPU core,
+  offline after the first download, from a web page, a command line or Python.
+* **Solution:** the ONNX graph driven by the model's own text front end, imported
+  without PyTorch, with the text split into sentences so audio starts before the
+  paragraph is finished.
+* **Results:** 5.5x to 15x real time for a new sentence on one virtual core, and
+  33x to 41x for the graph alone. The front end, not the model, is the
+  bottleneck. Details in [Results](#results).
+* **Status:** runs end to end on CPU today. The six sample clips are embedded in
+  [Samples](#samples) but the MP4 files themselves are not uploaded yet; the WAVs
+  they are made from are in `samples/`.
+
+
+## Key Features
+* **CPU only, offline after the first run:** ONNX Runtime, no `import torch`, and
+  about 23 MB of model files fetched once from Hugging Face.
+* **Code-switching:** English words inside an Arabic sentence are read in the
+  same sentence, through the model's dizione front end.
+* **Two voices at 24 kHz:** `arcs_male` and `arcs_female`, 4.54M parameters,
+  about 18 MB of weights.
+* **Three entry points:** a local web page with a JSON API in the standard
+  library only, `python -m tiny_voca_tts`, and `TinyVocaONNX` in Python.
+* **Timing on every call:** audio seconds, realtime factor and time to first
+  audio are returned with the audio.
+* **A cache for repeated phrases:** `TINY_VOCA_DIACRITIZED` holds
+  pre-diacritized text and skips CATT entirely.
+
+
+## How it works
+1. **Front end, without PyTorch:** `tiny_voca_tts/frontend.py` registers a stub
+   `tiny_voca` module whose `__path__` points at the downloaded source, so only
+   the model's text front end is imported. Numbers become Arabic words, Arabic
+   runs go through CATT diacritization and MSA rules, and English runs go through
+   dizione (CMUdict plus a small G2P).
+2. **Sentence by sentence:** `tiny_voca_tts/engine.py` splits the text into
+   sentences, phonemizes and synthesizes each one on its own, and concatenates
+   the audio, the same way the reference `speak_text` does it. That is why the
+   first audio of the four-sentence paragraph arrives in 0.27 s.
+3. **ONNX Runtime:** the phoneme ids go through `onnx/model.onnx` and 24 kHz
+   audio comes out, with the timings of the call alongside it.
+
+**Why this shape:** the model card's ONNX snippet imports the `tiny_voca` package,
+whose `__init__` pulls in PyTorch, so the stub module is what keeps the install
+small and the graph runnable on a CPU-only box.
+
+**Parameters:** `voice` (`arcs_male` or `arcs_female`), `speed`, `threads` (1 by
+default) and the `TINY_VOCA_DIACRITIZED` cache; they live in
+`tiny_voca_tts/engine.py` and are exposed by `tiny_voca_tts/cli.py`.
+
+
+## Results
+
+One thread of one virtual CPU: Intel Xeon Platinum 8375C at 2.90 GHz, 1 core
+visible, 1 GB of RAM, ONNX Runtime 1.23.2, Python 3.10, `arcs_male`, speed 1.0.
+Median of 5 runs per text. Model and front end load in **0.42 s** (that includes
+building the CATT diacritizer).
+
+| text | chars | audio | new text | RTF | same text again | RTF | graph only | RTF |
+|---|---|---|---|---|---|---|---|---|
+| MSA | 94 | 7.69 s | 0.95 s | 8.1x | 0.20 s | 38.9x | 0.197 s | 39.1x |
+| code-switching | 93 | 6.96 s | 0.74 s | 9.4x | 0.21 s | 33.2x | 0.208 s | 33.4x |
+| support reply | 89 | 6.50 s | 0.44 s | 14.8x | 0.18 s | 36.8x | 0.175 s | 37.1x |
+| Egyptian | 68 | 5.86 s | 1.07 s | 5.5x | 0.16 s | 36.9x | 0.158 s | 37.1x |
+| paragraph (4 sentences) | 290 | 26.52 s | 2.63 s | 10.1x | 0.79 s | 33.4x | 0.789 s | 33.6x |
+
+"RTF" is audio seconds per second of work, so higher is faster. "New text" is the
+number that matters in use: the diacritizer cache is empty and the call pays the
+full front end. "Same text again" repeats the sentence with the cache warm, and
+"graph only" is the ONNX speech model alone. Time to first audio for the
+four-sentence paragraph is 0.27 s, because the text is read sentence by sentence.
+
+### Evaluation
+
+The table above is the evaluation: realtime factor per text, on the hardware and
+versions named with it, median of 5 runs. Reproduce it with:
+
+```bash
+python scripts/benchmark.py
+```
+
+**On the model author's ">90x real time on one CPU thread" claim: I could not
+reproduce it.** The speech graph alone runs at 33x to 41x here, and a new sentence
+end to end runs at 5.5x to 15x. That is a factor of 2.5 below the claim. Two
+likely reasons: this box has one shared virtual core rather than a desktop core,
+and the claim is about the graph, not about the front end, which is most of the
+wall time. On a normal desktop CPU with four cores the number would be higher;
+I did not measure one.
+
+The front end, not the model, is the bottleneck: the CATT diacritizer takes 0.2 s
+to 0.35 s per phrase, and that is 70-80% of the time for a new sentence. If you
+need to serve the same phrases repeatedly, the model's front end accepts a
+pre-diacritized cache file (`TINY_VOCA_DIACRITIZED`, JSONL of `{"p": ..., "d": ...}`),
+which skips CATT entirely.
+
+### Quality
+
+Intelligibility is checked by round trip. Every sample was transcribed back with
+a speech recogniser, and the transcript sits beside the text that produced it in
+the [Samples](#samples) table. The transcripts come back as the same words,
+including the English ones written in Arabic script (`team` as التيم, `meeting`
+as الميتينغ). No word error rate was computed and no reference corpus was used,
+so read this as a check that the audio is speech in the right words, not as a
+scored benchmark. The one clear miss: in sample 06 the female voice reads `إزيك`
+as `اسمع`.
+
+### Screenshots
 
 ![the web page after generating audio](docs/app.png)
+*Caption: the local page after generating the code-switching sentence: voice and speed controls, the player, and the timing of that call (6.96 s of audio, generated in 1.12 s).*
 
-## Try it
-
-```bash
-pip install -r requirements.txt
-python app.py                      # then open http://127.0.0.1:8000
-```
-
-The first run downloads about 23 MB of model files from Hugging Face into
-`models/tiny-voca-arabic-code-switching/`. After that it works offline.
-
-Command line:
-
-```bash
-python -m tiny_voca_tts --text "اجتماع الـ team سيكون غدا على Zoom." --out out.wav
-python -m tiny_voca_tts --text-file script.txt --out script.wav --voice arcs_female --speed 1.1 --json
-```
-
-Python:
-
-```python
-from tiny_voca_tts import TinyVocaONNX
-
-engine = TinyVocaONNX()                       # threads=1 by default
-result = engine.synthesize("أهلا بك! تم تأكيد الـ order.", voice="arcs_male")
-print(result.audio_seconds, result.realtime_factor, result.first_audio_seconds)
-```
-
-`result.audio` is a float32 numpy array at `result.sample_rate`. Write it with
-`soundfile.write(path, result.audio, result.sample_rate)`.
-
-## Samples
+### Samples
 
 Each clip below plays in the page. GitHub strips `<audio>` tags, so every sample
 is an MP4 - the audio plus a still cover showing the sentence and its waveform -
@@ -48,7 +153,7 @@ embedded with `<video controls>`. The `.wav` next to it is the same audio, 24 kH
 PCM, for download.
 
 Every one was generated by this code from
-`oddadmix/tiny-voca-arabic-code-switching` on the machine described further down,
+`oddadmix/tiny-voca-arabic-code-switching` on the machine described above,
 and each was also transcribed back with a speech recogniser as a check that it is
 intelligible speech and not noise. The transcript is in the table.
 
@@ -97,55 +202,6 @@ Two things the samples show about the model, and neither is a bug in this code:
 
 `samples/manifest.json` holds the exact text, voice and timings for each file.
 
-## Speed, measured here
-
-One thread of one virtual CPU: Intel Xeon Platinum 8375C at 2.90 GHz, 1 core
-visible, 1 GB of RAM, ONNX Runtime 1.23.2, Python 3.10, `arcs_male`, speed 1.0.
-Median of 5 runs per text. Model and front end load in **0.42 s** (that includes
-building the CATT diacritizer).
-
-| text | chars | audio | new text | RTF | same text again | RTF | graph only | RTF |
-|---|---|---|---|---|---|---|---|---|
-| MSA | 94 | 7.69 s | 0.95 s | 8.1x | 0.20 s | 38.9x | 0.197 s | 39.1x |
-| code-switching | 93 | 6.96 s | 0.74 s | 9.4x | 0.21 s | 33.2x | 0.208 s | 33.4x |
-| support reply | 89 | 6.50 s | 0.44 s | 14.8x | 0.18 s | 36.8x | 0.175 s | 37.1x |
-| Egyptian | 68 | 5.86 s | 1.07 s | 5.5x | 0.16 s | 36.9x | 0.158 s | 37.1x |
-| paragraph (4 sentences) | 290 | 26.52 s | 2.63 s | 10.1x | 0.79 s | 33.4x | 0.789 s | 33.6x |
-
-"RTF" is audio seconds per second of work, so higher is faster. "New text" is the
-number that matters in use: the diacritizer cache is empty and the call pays the
-full front end. "Same text again" repeats the sentence with the cache warm, and
-"graph only" is the ONNX speech model alone. Time to first audio for the
-four-sentence paragraph is 0.27 s, because the text is read sentence by sentence.
-
-**On the model author's ">90x real time on one CPU thread" claim: I could not
-reproduce it.** The speech graph alone runs at 33x to 41x here, and a new sentence
-end to end runs at 5.5x to 15x. That is a factor of 2.5 below the claim. Two
-likely reasons: this box has one shared virtual core rather than a desktop core,
-and the claim is about the graph, not about the front end, which is most of the
-wall time. On a normal desktop CPU with four cores the number would be higher;
-I did not measure one. Reproduce with `python scripts/benchmark.py`.
-
-The front end, not the model, is the bottleneck: the CATT diacritizer takes 0.2 s
-to 0.35 s per phrase, and that is 70-80% of the time for a new sentence. If you
-need to serve the same phrases repeatedly, the model's front end accepts a
-pre-diacritized cache file (`TINY_VOCA_DIACRITIZED`, JSONL of `{"p": ..., "d": ...}`),
-which skips CATT entirely.
-
-## How it works
-
-The model repository ships one ONNX graph (`onnx/model.onnx`, phoneme ids in,
-24 kHz audio out) plus the text front end in Python. The model card's ONNX snippet
-still imports the `tiny_voca` package, whose `__init__` pulls in PyTorch. This
-repo avoids that: `tiny_voca_tts/frontend.py` registers a stub `tiny_voca` module
-whose `__path__` points at the downloaded source, so only the front end is
-imported. `import torch` never happens, and the install stays small.
-
-Text goes through the model's own front end: numbers to Arabic words, Arabic runs
-through CATT diacritization and MSA rules, English runs through dizione
-(CMUdict plus a small G2P). Text of any length is split into sentences, each one
-is phonemized and synthesized separately, and the audio is concatenated, the same
-way the reference `speak_text` does it.
 
 ## Limits
 
@@ -164,7 +220,66 @@ From the model card, confirmed while building this:
   at most; this code splits longer text automatically.
 - Numbers are read in Arabic words except inside English names (`iPhone 15`, `5G`).
 
-## Layout
+
+## Setup
+
+### 0. Prerequisites
+Before running this project, ensure you have the following installed:
+* [Git](https://git-scm.com/)
+* Python 3.10 or newer, with `pip`
+* A CPU; no GPU is used. About 1 GB of RAM was enough for the measurements below.
+* No API keys. The model files download on the first run.
+
+### 1. Clone the Repository
+```bash
+git clone https://github.com/elsayedelmandoh/arabic-tts-tiny-voca
+cd arabic-tts-tiny-voca
+```
+
+### 2. Create the Environment
+```bash
+python -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+```
+
+### 3. Environment Variables
+None are required. The first run downloads about 23 MB of model files from
+Hugging Face into `models/tiny-voca-arabic-code-switching/`; after that it works
+offline. The one optional variable is `TINY_VOCA_DIACRITIZED`, a JSONL file of
+pre-diacritized phrases (`{"p": ..., "d": ...}`) that skips the CATT
+diacritizer.
+
+### 4. Usage
+
+Web page:
+
+```bash
+python app.py                      # then open http://127.0.0.1:8000
+```
+
+Command line:
+
+```bash
+python -m tiny_voca_tts --text "اجتماع الـ team سيكون غدا على Zoom." --out out.wav
+python -m tiny_voca_tts --text-file script.txt --out script.wav --voice arcs_female --speed 1.1 --json
+```
+
+Python:
+
+```python
+from tiny_voca_tts import TinyVocaONNX
+
+engine = TinyVocaONNX()                       # threads=1 by default
+result = engine.synthesize("أهلا بك! تم تأكيد الـ order.", voice="arcs_male")
+print(result.audio_seconds, result.realtime_factor, result.first_audio_seconds)
+```
+
+`result.audio` is a float32 numpy array at `result.sample_rate`. Write it with
+`soundfile.write(path, result.audio, result.sample_rate)`.
+
+
+## Project Structure
 
 ```
 app.py                         web page and JSON API, standard library only
@@ -178,6 +293,14 @@ scripts/make_samples.py        regenerates samples/
 scripts/make_video_samples.py  turns samples/*.wav into the MP4s above
 ```
 
+
+## Contributing
+
+Contributions are welcome. Fork the repository, create a branch for your change
+(`git checkout -b feature/my-new-feature`), commit with a clear message, push to
+your fork and open a pull request.
+
+
 ## Credits
 
 The speech model, its training data and the author's demo are Ahmed Wasfy's
@@ -188,10 +311,12 @@ The speech model, its training data and the author's demo are Ahmed Wasfy's
 - demo space: https://huggingface.co/spaces/oddadmix/tiny-voca-arabic-code-switching
 - author: Ahmed Wasfy (oddadmix), post: https://ae.linkedin.com/posts/ahmedwasfy_arabicai-tts-speechsynthesis-activity-7534248754854506496-fdWi
 
+
 ## Licence
 
 This repo's code is MIT. The model, its ONNX graph and its front end are
 Apache-2.0 by Ahmed Wasfy; see [NOTICE](NOTICE) for the full list of credits.
+
 
 ## Author
 
