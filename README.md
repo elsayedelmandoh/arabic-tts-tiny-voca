@@ -161,3 +161,7 @@ The speech model, its training data and the author's demo are Ahmed Wasfy's
 
 This repo's code is MIT. The model, its ONNX graph and its front end are
 Apache-2.0 by Ahmed Wasfy; see [NOTICE](NOTICE) for the full list of credits.
+
+## Author
+
+Elsayed Elmandoh - NLP/LLM Engineer - [elsayedelmandoh.github.io](https://elsayedelmandoh.github.io/)
